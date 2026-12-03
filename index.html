@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Centro de Misiones | Maresa</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px
+        }
+
+        body {
+            margin: 0;
+            background: #071321;
+            color: #f5f8ff;
+            font: 16px Arial, sans-serif
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            height: 85px;
+            background: #071321 url('assets/mainbanner.png') center center / cover no-repeat;
+            border-bottom: 1px solid #56718a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 4%;
+            overflow: hidden
+        }
+
+        header img {
+            width: min(300px, 65vw);
+            z-index: 1
+        }
+
+        header svg {
+            display: none;
+        }
+
+        .live {
+            z-index: 1;
+            border: 1px solid #fa4242;
+            border-radius: 12px;
+            padding: 9px;
+            color: #fff;
+            box-shadow: 0 0 12px #f33;
+            background: #481a24;
+            font-weight: bold
+        }
+
+        nav {
+            position: fixed;
+            top: 85px;
+            bottom: 0;
+            width: 72px;
+            background: #0c2032;
+            border-right: 1px solid #29445a;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-top: 30px;
+            z-index: 4
+        }
+
+        nav a {
+            color: #bcd0e0;
+            text-decoration: none;
+            text-align: center;
+            font-size: 26px;
+            padding: 12px 0
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: #51202d;
+            color: white;
+            border-left: 3px solid red
+        }
+
+        main {
+            margin-left: 72px
+        }
+
+        section {
+            min-height: calc(100vh - 85px);
+            padding: clamp(24px, 5vw, 75px) 4%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 28px;
+            background: radial-gradient(ellipse at 50% 40%, #10273d 0%, #071321 72%);
+            border-bottom: 1px solid #263e55
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1,
+        h2 {
+            font-family: Impact, 'Arial Narrow', Arial, sans-serif;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center
+        }
+
+        h1 {
+            font-size: clamp(34px, 6vw, 86px);
+            background: linear-gradient(#ff1717, #a40000);
+            padding: 20px 5%;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+            text-shadow: 3px 4px 5px #630000
+        }
+
+        h2 {
+            font-size: clamp(26px, 3.5vw, 48px)
+        }
+
+        .sub {
+            background: #f1f4ff;
+            color: #071a36;
+            font-weight: 900;
+            text-align: center;
+            padding: 12px;
+            align-self: center;
+            transform: skew(-12deg);
+            font-size: clamp(14px, 2vw, 25px)
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #142b40, #081726 65%);
+            border: 1px solid #426078;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: inset 0 0 12px #45607933
+        }
+
+        .progress {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .progress article {
+            text-align: center
+        }
+
+        .progress svg {
+            width: 44px;
+            height: 44px;
+            stroke: #d8e6f3;
+            fill: none;
+            stroke-width: 1.7
+        }
+
+        .track {
+            height: 14px;
+            background: #344b5d;
+            border: 1px solid #7690a5;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b90000, #ff4545);
+            transition: width .8s;
+            width: 0
+        }
+
+        .finalbar .fill {
+            background: linear-gradient(90deg, #007bb8, #44d8ff);
+            box-shadow: 0 0 14px #00c8ff
+        }
+
+        .finalbar {
+            text-align: center
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(140px, 1fr) minmax(260px, 2fr) minmax(210px, 1.4fr);
+            gap: 20px;
+            align-items: center
+        }
+
+        .map {
+            width: 100%;
+            max-height: 580px
+        }
+
+        .rank {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            max-height: 500px;
+            overflow: auto
+        }
+
+        .rankrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #10283d;
+            border: 1px solid #35516b;
+            border-radius: 8px;
+            padding: 12px
+        }
+
+        .rankrow:first-child {
+            border-color: #56d4ff;
+            box-shadow: 0 0 10px #00bfff66
+        }
+
+        .rankrow strong:last-child {
+            margin-left: auto;
+            white-space: nowrap
+        }
+
+        .muted {
+            color: #a8bed1;
+            font-size: 13px
+        }
+
+        .prize {
+            text-align: center
+        }
+
+        .prize svg {
+            width: 100%;
+            max-height: 270px
+        }
+
+        .prize img {
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .tablewrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 760px
+        }
+
+        .rank-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #31485d
+        }
+
+        th {
+            background: #a90e1a;
+            text-transform: uppercase;
+            font-size: 13px
+        }
+
+        td:last-child {
+            color: #66d9ff;
+            font-weight: bold
+        }
+
+        tbody tr:nth-child(even) {
+            background: #14283a
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+            color: white;
+            background: #10283d;
+            border: 1px solid #48647d;
+            border-radius: 6px;
+            padding: 10px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #234963
+        }
+
+        .tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .status {
+            text-align: center;
+            color: #9bb6ce;
+            font-size: 13px
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #b4c7d9
+        }
+
+        .symbol {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            vertical-align: middle
+        }
+
+        @media(max-width:850px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .map {
+                max-height: 420px
+            }
+
+            .prize {
+                order: 2
+            }
+
+            .progress {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            nav {
+                width: 48px
+            }
+
+            main {
+                margin-left: 48px
+            }
+
+            nav a {
+                font-size: 20px
+            }
+
+            section {
+                padding: 30px 14px
+            }
+
+            .rank {
+                max-height: 350px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><img src="assets/maresa.png" alt="Maresa 50 años"><svg viewBox="0 0 600 80" preserveAspectRatio="none"
+            aria-hidden="true">
+            <path id="sky" fill="#071321" />
+        </svg><span class="live" id="live">● CONECTANDO</span></header>
+    <nav aria-label="Navegación"><a href="#inicio" title="Centro de misiones">⌂</a><a href="#mapa"
+            title="Mapa y ranking">◎</a><a href="#resultados" title="Resultados">▤</a></nav>
+    <main>
+        <section id="inicio">
+            <h1>Centro de misiones</h1>
+            <div class="sub">CONECTADO A NIVEL NACIONAL</div>
+            <div class="panel">
+                <h2>Progreso en retos</h2>
+                <br>
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="panel finalbar">
+                <h3>RUMBO A DESCUBRIR LA BATALLA FINAL</h3>
+                <div class="track">
+                    <div class="fill" id="finalfill"></div>
+                </div><strong id="steps">0 / 6</strong>
+            </div>
+            <p class="status" id="notice"></p><a href="#mapa"
+                style="text-align:center;color:#9bdfff;text-decoration:none">EXPLORAR MISIONES ↓</a>
+        </section>
+        <section id="mapa">
+            <h2>Ranking nacional</h2>
+            <div class="layout">
+                <div class="panel prize">
+                    <h3>EL PREMIO NOS ESPERA</h3>
+                    <div id="prizes"></div>
+                </div>
+                <div><svg class="map" viewBox="0 0 520 570" id="mapSvg" role="img"
+                        aria-label="Mapa esquemático de Ecuador con marcadores por ciudad">
+                        <defs>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="9" />
+                            </filter>
+                            <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+                                <path d="M25 0H0V25" fill="none" stroke="#294760" stroke-width=".5" />
+                            </pattern>
+                        </defs>
+                        <rect width="520" height="570" fill="url(#grid)" />
+
+                        <image href="assets/mapa.png" x="0" y="0" width="520" height="570"
+                            preserveAspectRatio="xMidYMid meet" />
+
+                        <g id="markers"></g>
+                    </svg>
+                    <p class="muted" style="text-align:center"> Índice de Pasión acumulado por ciudad
+                    </p>
+                </div>
+                <div class="panel">
+                    <img src="assets/banner.png" alt="Clasificación" class="rank-banner">
+                    <div class="rank" id="rank"></div>
+                </div>
+            </div>
+            <p class="status" id="national"></p>
+        </section>
+        <section id="resultados">
+            <h2>Resultados por equipo</h2>
+            <div class="tools"><input id="search" placeholder="Buscar agencia" aria-label="Buscar"><select
+                    id="agency">
+                    <option value="">Todas las agencias</option>
+                </select><button id="refresh">Actualizar resultados</button></div>
+            <div class="panel tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+    
+                            <th>Agencia</th>
+                            <th>Comunicación</th>
+                            <th>Agilidad</th>
+                            <th>Precisión</th>
+                            <th>Ingenio</th>
+                            <th>Índice de Pasión</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p class="status" id="status" role="status"></p>
+        </section>
+        <footer>CONTAGIAMOS PASIÓN CON NUESTRO SERVICIO · MARESA</footer>
+    </main>
+    <script>
+        const base = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSIRp5-61HSsxud1RDTonnLIOeVHkGw9jdf06n_BmS6hNv246GI8iF8_tVpsjZuwZUw5nb9xWjMZi-d/pub?single=true&output=csv&gid='; const ids = [0, 2114549878, 795049487]; const $ = id => document.getElementById(id); const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); const cities = {Quito: ['Cumbayá', 'Mariscal', 'San Rafael', 'MDJ', 'Bugambillas', 'Occidental', 'Mitad del Mundo', 'Granados', 'Condado Shopping', 'Quicentro Sur', 'Paseo San Francisco'], Guayaquil: ['Américas', 'Carlos Julio', 'El Dorado', 'Village', 'Orellana', 'Rodrigo de Chavez', 'JTM', 'Orrantia'], Cuenca: ['Tradicionales', 'Masivas'], Manta: ['Maresa Center Manta']}; const disciplines = ['Comunicación', 'Agilidad', 'Precisión', 'Ingenio']; const paths = ['M4 5h16v11H9l-5 4z M8 9h8 M8 12h6', 'M12 4v3 M9 2h6 M12 12l4-3 M12 6a8 8 0 1 0 0 16a8 8 0 1 0 0-16', 'M12 2v5 M12 17v5 M2 12h5 M17 12h5 M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4', 'M3 3h7v3a2 2 0 1 0 4 0V3h7v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3z']; let teams = [], cfg = {}, prizes = [], busy = false; Object.values(cities).flat().forEach(a => $('agency').add(new Option(a, a))); $('sky').setAttribute('d', 'M0 80 ' + Array.from({length: 40}, (_, i) => {let x = i * 15, h = 15 + (i * 37 % 55); return `L${x} 80 V${80 - h} H${x + 13} V80`}).join(' ') + ' H600Z'); function csv(t) {let rows = [], r = [], v = '', q = false; t = t.replace(/^\uFEFF/, ''); for (let i = 0; i < t.length; i++) {let c = t[i]; if (c === '"') {if (q && t[i + 1] === '"') {v += '"'; i++} else q = !q} else if (c === ',' && !q) {r.push(v); v = ''} else if ((c === '\n' || c === '\r') && !q) {if (c === '\r' && t[i + 1] === '\n') i++; r.push(v); rows.push(r); r = []; v = ''} else v += c} if (v || r.length) {r.push(v); rows.push(r)} return rows.filter(r => r.some(x => x.trim()))} function num(v) {let n = Number(String(v ?? '').trim().replace(',', '.').replace('%', '')); return Number.isFinite(n) ? Math.max(0, n) : 0} 
+        function parseTeams(rows) {
+    if (!rows.length) return [];
+
+    let h = rows[0].map(norm);
+
+    let ix = [
+        h.indexOf('agencia'),
+        ...disciplines.map(d => h.indexOf(norm(d)))
+    ];
+
+    if (ix[3] < 0) ix[3] = h.indexOf('punteria');
+
+    if (ix.some(i => i < 0))
+        throw Error('Encabezados de Resultados no reconocidos');
+
+    return rows.slice(1)
+        .filter(r => r[ix[0]]?.trim())
+        .map(r => {
+            let scores = ix.slice(1).map(i =>
+                r[i]?.trim() === '' || r[i] == null
+                    ? null
+                    : num(r[i])
+            );
+
+            return {
+                agency: r[ix[0]],
+                scores,
+                total: num(r[5])
+            };
+        });
+} 
+        
+        
+        function render() {
+            let ranked = [...teams].sort((a, b) => b.total - a.total); $('rank').innerHTML = ranked.length ? ranked.map((t, i) => 
+            
+            `<div>${esc(t.agency)}</div>
+            
+            <strong>${t.total}</strong></div>`).join('') : '<p class="muted">Aún no hay equipos registrados.</p>'; let query = norm($('search').value), agency = $('agency').value; let filtered = ranked.filter(t => (!agency || norm(t.agency) === norm(agency)) && norm(t.agency).includes(query)); $('rows').innerHTML = filtered.length ? filtered.map(t => `<tr><td>${esc(t.agency)}</td>${t.scores.map(s => `<td>${s ?? '—'}</td>`).join('')}<td>${t.total}</td></tr>`).join('') : '<tr><td colspan="6">Sin resultados registrados.</td></tr>'; let totals = Object.fromEntries(Object.entries(cities).map(([c, a]) => [c, teams.filter(t => a.some(x => norm(x) === norm(t.agency))).reduce((s, t) => s + t.total, 0)])); let max = Math.max(1, ...Object.values(totals)); let coords = {Quito: [-78.4678, -.1807], Guayaquil: [-79.9, -2.17], Cuenca: [-79, -2.9], Manta: [-80.73, -.95]}; $('markers').innerHTML = Object.entries(coords).map(([c, [lon, lat]]) => {let [x, y] = project(lon, lat), v = totals[c], f = v / max, col = v ? '#23bfff' : '#f34242'; return `<g><title>${c}: ${v} puntos</title><circle cx="${x}" cy="${y}" r="${18 + f * 35}" fill="${col}" opacity="${v ? .15 + f * .75 : .12}" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="9" fill="${col}" stroke="white"/><text x="${x + 14}" y="${y - 7}" fill="white" font-size="13" font-weight="bold">${c}</text><text x="${x + 14}" y="${y + 9}" fill="#b9dfff" font-size="12">${v} pts</text></g>`}).join(''); $('national').textContent = `${teams.length} equipos · ${teams.reduce((s, t) => s + t.total, 0)} puntos acumulados`; $('progress').innerHTML = disciplines.map((d, i) => {let v = Math.min(100, num(cfg[norm('Progreso de ' + d)])); return `<article class="panel"><svg viewBox="0 0 24 24"><path d="${paths[i]}"/></svg><div class="track"><div class="fill" style="width:${v}%"></div></div><strong>${d}</strong><p class="muted">${v}%</p></article>`}).join(''); let total = num(cfg['etapas totales']) || 6, done = Math.min(total, num(cfg['etapas completadas'])); $('steps').textContent = `${done} / ${total}`; $('finalfill').style.width = 100 * done / total + '%'; $('notice').textContent = cfg['comunicado destacado'] || '';
+            let hidden = `<img src="assets/premio.png" alt="Premio misterioso">`;
+            $('prizes').innerHTML = (prizes.length ? prizes : [[' ', 'Oculto', '']]).map(([name, state, url]) => {let revealed = norm(state) === 'revelado', safe = /^https:\/\//i.test(url || ''); return `<div style="margin-top:12px">${revealed ? (safe ? `<img src="${esc(url)}" alt="${esc(name)}">` : '<p>¡Premio revelado!</p>') : hidden}<p>${esc(name)}</p></div>`}).join('')
+        }
+        async function load() {if (busy) return; busy = true; $('status').textContent = 'Consultando Google Sheets…'; let result = await Promise.allSettled(ids.map(async id => {let r = await fetch(base + id, {cache: 'no-store'}); if (!r.ok) throw Error('HTTP ' + r.status); let t = await r.text(); if (/^\s*</.test(t)) throw Error('Respuesta no CSV'); return csv(t)})); let errors = []; for (let i = 0; i < 3; i++) {try {if (result[i].status === 'rejected') throw result[i].reason; let rows = result[i].value; if (i === 0) teams = parseTeams(rows); if (i === 1) cfg = Object.fromEntries(rows.slice(1).map(r => [norm(r[0]), r[1]])); if (i === 2) prizes = rows.slice(1)} catch (e) {errors.push(['Resultados', 'Configuración', 'Premios'][i] + ': ' + e.message)} } render(); $('live').textContent = errors.length ? '● SINCRONIZACIÓN PARCIAL' : '● LIVE'; $('status').textContent = errors.length ? 'No se pudieron actualizar todos los datos. ' + errors.join(' · ') + ' · Se conservan los últimos datos disponibles en esta sesión.' : 'Actualizado: ' + new Date().toLocaleTimeString('es-EC'); busy = false} function project(lon, lat) {return [(lon + 81.5) * 76 + 15, (1.7 - lat) * 76 + 15]}
+        $('search').addEventListener('input', render); $('agency').addEventListener('change', render); $('refresh').addEventListener('click', load); render(); load(); setInterval(load, 30000);</script>
+</body>
+
+</html>
